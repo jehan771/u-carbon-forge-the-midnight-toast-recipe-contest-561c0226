@@ -1,0 +1,35 @@
+Kamu adalah builder make.fun untuk SATU bounty: u-carbon-forge-the-midnight-toast-recipe-contest-561c0226 (The Midnight Toast Recipe Contest). Kerjakan sampai SUBMITTED (atau laporkan gagal jujur dengan alasannya). Sesi ini dimulai SETELAH kompetisi dibuka (buka 2 Des 2026 21:00 WIB) — itu syarat thinking_in_window.
+
+LANGKAH 0 — WAJIB BACA DULU:
+- ~/workspace/custom-skills/makefun_entry_reliability/SKILL.md
+- ~/workspace/custom-skills/makefun_model_evaluation/SKILL.md
+Ikuti kedua skill itu. Ini bounty judge-based (resep dinilai juri AI) — TIDAK ADA skor lokal numerik; jangan klaim skor/rank. Evaluasi = lolos semua gate lokal + kualitas resep (lihat bawah).
+
+AKUN & TOOLING:
+- Akun make.fun @tomselliott. Keypair ~/workspace/makefun/makefun-keypair.json. API key di ~/.makefun/credentials — JANGAN pernah print atau simpan isinya di file, log, atau chat.
+- Node v22: ~/workspace/tools/node-v22.21.0-linux-x64/bin/node (pakai path ini untuk semua perintah node).
+- Work dir: ~/workspace/makefun/sweep-20261202-2105/midnight-toast/ — semua kerja di ~/workspace, JANGAN /tmp.
+- JANGAN sentuh tiny-chess-01, Phase 6 pumpfun, atau entry yang sudah di-submit.
+
+BOUNTY (terverifikasi LIVE oleh koordinator, 2 Des ~21:10 WIB):
+- Slug: u-carbon-forge-the-midnight-toast-recipe-contest-561c0226. Reward $2, 1 tempat bayar. Entry fee $0.00 (GRATIS). Status open, acceptingSubmissions TRUE. Buka 2026-12-02T14:00:00Z (2 Des 21:00 WIB), deadline 2026-12-03T14:00:00Z (3 Des 21:00 WIB). Sudah 49 submissions saat cek (sebagian pending).
+- VERIFIKASI SEMUA angka (fee, pot, tempat, aturan) secara LIVE dari kit (RULES.txt + kit.json) sebelum build — jangan percaya catatan lama.
+- Cek escrow di kit/competition JSON: kalau escrow at_open/at_submit, submit pakai --keypair ~/workspace/makefun/makefun-keypair.json; kalau tidak ada escrow, jangan pakai --keypair.
+
+ENTRY LAMA — HANYA REFERENSI DESAIN, JANGAN DISALIN:
+- Boleh baca ~/workspace/makefun/sweep-20261202-0222/midnight-toast-recipe/ (README + main.ts lama) untuk memahami FORMAT entry dan gate-nya saja.
+- JANGAN salin resep lamanya (soy-honey butter toast). Tulis resep BARU yang berbeda dan khas: 1 slice toast tengah malam, bahan pantry biasa, dengan twist rasa yang jelas dan mudah dibayangkan juri. Patuhi SEMUA batas dari RULES.txt yang kamu baca dari kit fresh (jumlah karakter, jumlah slice, jumlah bahan, dll) — verifikasi dari kit, bukan dari ingatan.
+- Tugasmu: maksimalkan kualitas. v1 → evaluasi → iterasi (coba 2–3 varian resep, pilih yang terbaik menurut kriteria: patuh aturan, orisinalitas twist, detail sensorik, nuansa tengah malam, panjang pas). Berhenti setelah 2 iterasi berturut-turut TIDAK memperbaiki kualitas ATAU waktu tersisa <20% jendela kerja → baru submit. Laporkan varian yang dicoba dan kenapa pemenang dipilih.
+
+LANGKAH KERJA:
+1. Download kit FRESH: GET https://make.fun/c/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226/kit (header API key) ke work dir, extract. Baca RULES.txt + kit.json sampai paham (format output, batas karakter, checks, escrow).
+2. Tulis entry BARU dari nol: entry/main.ts (tulis dalam ≥2 pesan menulis entrypoint; program menulis resep ke /output/entry.txt dan self-gate dulu: batas karakter, jumlah slice, bahan — lalu baca balik file untuk konfirmasi byte-identik; sepenuhnya deterministik), entry/README.md (tulis SELAMA recording, badge competition/rank/reward sebagai link, resep + alasan), entry/LICENSE (MIT), entry/.makefun/owner.json {"wallet": "2Anxurtvxc5VTzMTbaaiiL5C2m1GtYwaAdiuU1qceCZa"}.
+3. Evaluasi: jalankan main.ts, verifikasi output lolos semua gate; determinisme: 2 run independen byte-identik. Tidak ada grade-local numerik untuk bounty ini — laporkan gate lokal PASS + varian yang dipertimbangkan.
+4. Kit check: `node cli/makefun.mjs check --kit . --repo <entry>` — harus 0 failed. Periksa total ukuran entry (SEMUA file termasuk prompt.txt) terhadap cap di kit.json. JANGAN pernah rmSync/chmod folder /output itu sendiri di main.ts (hapus isi saja).
+5. GitHub: buat repo BARU owner jehan771 nama persis `u-carbon-forge-the-midnight-toast-recipe-contest-561c0226` (gh CLI, public, SETELAH buka — sekarang sudah buka). About: website https://make.fun/bounty/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226 + topik makefun. Push HANYA entry dir (tanpa folder kit/tarball/BUILDER-REPORT.md). Verifikasi blob SHA di GitHub. --commit = GitHub HEAD (bukan commit lokal).
+6. Bundle run-record (sesi ini dimulai pasca-open, jadi bisa): `node cli/makefun.mjs bundle` dengan flags lengkap: --prompt-file ~/workspace/makefun/sweep-20261202-2105/prompt-toast.txt --prompt-origin handed-off --prompt-via "cron makefun-new-bounty-watch" --parent-session "23aa31f5-38ec-4550-b912-5c18f1d66add + <ID SESI KAMU SENDIRI>" --mcp none --harness Muse --harness-version 1.3 --provider ipnext --model ipnext/avocado-5.17-v2 --effort default --redact "ferdian" --no-family --no-discover. JANGAN pakai --muse-app-dir. Cek dulu `bundle --help` untuk sintaks tepat. Kalau bundle gagal/tidak berlaku untuk bounty ini, lanjut tanpa --bundle dan laporkan.
+7. Cek quota dulu (submit hanya kalau can_submit; endpoint quota bisa 401 via API key — kalau begitu, lanjut dan biarkan CLI submit yang menegakkan; laporkan apa adanya).
+8. Submit: `node cli/makefun.mjs submit --competition u-carbon-forge-the-midnight-toast-recipe-contest-561c0226 --repo-url https://github.com/jehan771/u-carbon-forge-the-midnight-toast-recipe-contest-561c0226 --commit <GitHub HEAD> --title "<judul resep>" [--keypair ~/workspace/makefun/makefun-keypair.json kalau escrow] [--bundle transcripts.tar.gz kalau ada]`.
+9. Verifikasi LIVE: `node cli/makefun.mjs status --submission <id>` — catat stage + result due + claim code.
+
+LAPORAN AKHIR ke koordinator (dalam balasanmu, BUKAN ke file): SUBMITTED atau GAGAL + alasan; submission id; varian resep yang dipilih + kenapa; result due; claim code. CLAIM CODE HANYA di balasan chat, JANGAN PERNAH tulis ke file/memory/log. Tulis juga BUILDER-REPORT.md di work dir (tanpa claim code) berisi: varian yang dicoba, log check, commit GitHub, submission id, result due.
